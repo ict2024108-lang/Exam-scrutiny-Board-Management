@@ -1,0 +1,13 @@
+{
+  "name": "scrutiny-board-system",
+  "version": "1.0.0",
+  "description": "Scrutiny Board Management System - Rajarata University of Sri Lanka, Faculty of Applied Sciences",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "setup-db": "node db/setup.js" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0"
+  }
+}

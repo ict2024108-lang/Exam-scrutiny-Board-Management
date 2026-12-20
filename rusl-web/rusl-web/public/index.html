@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrutiny Board System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Login / role picker / forced password change -->
+<main id="auth" class="auth hidden">
+  <section class="auth-card">
+    <div class="brand">
+      <div class="crest" aria-hidden="true">SB</div>
+      <div>
+        <div class="uni">Rajarata University of Sri Lanka</div>
+        <div class="fac">Faculty of Applied Sciences</div>
+      </div>
+    </div>
+    <h1>Scrutiny Board Management System</h1>
+    <form id="loginForm" class="stack">
+      <label>Email<input id="loginEmail" type="email" autocomplete="username" required placeholder="name@as.rjt.ac.lk"></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p class="hint">Sample accounts and the sample password are listed in the README.</p>
+    </form>
+    <div id="rolePicker" class="stack hidden">
+      <p>Sign in as:</p>
+      <div id="roleButtons" class="stack"></div>
+    </div>
+    <form id="forcePwForm" class="stack hidden">
+      <p>You must choose a new password before continuing.</p>
+      <label>New password<input id="fpNew" type="password" autocomplete="new-password" required minlength="8"></label>
+      <label>Confirm password<input id="fpConfirm" type="password" autocomplete="new-password" required></label>
+      <button class="btn primary" type="submit">Save password</button>
+      <p class="hint">At least 8 characters, with letters and digits.</p>
+    </form>
+    <p id="authError" class="error" role="alert"></p>
+  </section>
+</main>
+
+<!-- Application shell -->
+<div id="shell" class="shell hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand small">
+      <div class="crest" aria-hidden="true">SB</div>
+      <div>
+        <div class="uni">Rajarata University</div>
+        <div class="fac">Faculty of Applied Sciences</div>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Main"></nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn menu-btn" aria-label="Toggle menu">&#9776;</button>
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="spacer"></div>
+      <button id="bellBtn" class="icon-btn" aria-label="Notifications">Alerts <span id="bellCount" class="pill hidden">0</span></button>
+      <div class="who">
+        <div id="whoName" class="who-name"></div>
+        <div id="whoRole" class="who-role"></div>
+      </div>
+      <button id="switchBtn" class="btn small hidden">Switch role</button>
+      <button id="logoutBtn" class="btn small">Sign out</button>
+    </header>
+    <section id="view" class="view" tabindex="-1"></section>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
